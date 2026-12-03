@@ -1,0 +1,30 @@
+# .graphifyignore — AI Trading Arthur
+# Kecualikan file biner, artefak besar, dan folder sementara dari knowledge graph Graphify
+
+.git/
+.venv/
+venv/
+__pycache__/
+graphify-out/
+data/
+artifacts/
+reports/
+
+# File biner & non-teks
+*.docx
+*.pdf
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.bi5
+*.parquet
+*.sqlite*
+*.db*
+
+# Kredensial & temp
+.env*
+*.log
+*.tmp
+*.bak
+~$*

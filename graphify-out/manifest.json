@@ -1,0 +1,80 @@
+{
+  ".agent/CURRENT_TASK.md": {
+    "mtime": 1796271615.7195373,
+    "seen": 1796271833.643714,
+    "ast_hash": "c0c88463b34500b17eb4f4853df9181c",
+    "semantic_hash": "c0c88463b34500b17eb4f4853df9181c"
+  },
+  "PLAN_AI_TRADING_ARTHUR.md": {
+    "mtime": 1796271281.2010546,
+    "seen": 1796271833.6437244,
+    "ast_hash": "22da529b0097bf241c2fcc2de8407e6f",
+    "semantic_hash": "22da529b0097bf241c2fcc2de8407e6f"
+  },
+  "PRD_AI_TRADING_ARTHUR.md": {
+    "mtime": 1796271296.5851526,
+    "seen": 1796271833.6437302,
+    "ast_hash": "656ec30541a19d505eb3b840804f7ea6",
+    "semantic_hash": "656ec30541a19d505eb3b840804f7ea6"
+  },
+  "README.md": {
+    "mtime": 1796271616.9675477,
+    "seen": 1796271833.643735,
+    "ast_hash": "f1681bc020aa19d9c34dfdc59fc70b5e",
+    "semantic_hash": "f1681bc020aa19d9c34dfdc59fc70b5e"
+  },
+  "docs/agent/CONTEXT_CHANGELOG.md": {
+    "mtime": 1796271622.7035954,
+    "seen": 1796271833.6437392,
+    "ast_hash": "9147457052da69e304fffb55d72d7833",
+    "semantic_hash": "9147457052da69e304fffb55d72d7833"
+  },
+  "docs/agent/DECISIONS.md": {
+    "mtime": 1796271619.6755702,
+    "seen": 1796271833.643744,
+    "ast_hash": "14f1e946553c204a870b1539f4ccedb1",
+    "semantic_hash": "14f1e946553c204a870b1539f4ccedb1"
+  },
+  "docs/agent/OPEN_TASKS.md": {
+    "mtime": 1796271620.983581,
+    "seen": 1796271833.6437488,
+    "ast_hash": "caade22acd19058b39eda9e47972aeea",
+    "semantic_hash": "caade22acd19058b39eda9e47972aeea"
+  },
+  "docs/agent/PROJECT_STATE.md": {
+    "mtime": 1796271618.3675592,
+    "seen": 1796271833.6437535,
+    "ast_hash": "d62ea04819b16d2d1d10e78bc51966cb",
+    "semantic_hash": "d62ea04819b16d2d1d10e78bc51966cb"
+  },
+  "docs/agent/SOURCES.md": {
+    "mtime": 1796271621.8475883,
+    "seen": 1796271833.6437583,
+    "ast_hash": "7022e2e156de87343518dac2aeb52b20",
+    "semantic_hash": "7022e2e156de87343518dac2aeb52b20"
+  },
+  "research/01_arsitektur_sistem_ai_trading.md": {
+    "mtime": 1796241646.5634773,
+    "seen": 1796271833.6437628,
+    "ast_hash": "ffa9c4c9376ee3f6a3a99aff36648358",
+    "semantic_hash": "ffa9c4c9376ee3f6a3a99aff36648358"
+  },
+  "research/02_metode_alpha_ml_forex.md": {
+    "mtime": 1796241906.2445414,
+    "seen": 1796271833.6437674,
+    "ast_hash": "6cf312bafd04f9ec1dcc0ce09dbbcdc2",
+    "semantic_hash": "6cf312bafd04f9ec1dcc0ce09dbbcdc2"
+  },
+  "research/03_validasi_risiko_dan_eksekusi.md": {
+    "mtime": 1796241919.8124382,
+    "seen": 1796271833.643772,
+    "ast_hash": "98951ab9057c34dab5037ccc1b3fc889",
+    "semantic_hash": "98951ab9057c34dab5037ccc1b3fc889"
+  },
+  "research/04_pemetaan_ke_proyek_arthur.md": {
+    "mtime": 1796241739.1661952,
+    "seen": 1796271833.6437767,
+    "ast_hash": "de62bf7299a4cd95564813f90f5f16d9",
+    "semantic_hash": "de62bf7299a4cd95564813f90f5f16d9"
+  }
+}

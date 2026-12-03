@@ -1,0 +1,41 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & Local Config (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*secret*
+
+# Market Data, Local Databases & Heavy Artifacts
+data/
+*.bi5
+*.parquet
+*.h5
+*.hdf5
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.log
+artifacts/
+reports/
+~$*
+
+# Graphify ephemeral/temp working files (keep final graph.json, GRAPH_REPORT.md, graph.html, manifest.json, cost.json)
+graphify-out/.graphify_*
+graphify-out/.needs_update
+graphify-out/converted/
+graphify-out/cache/
