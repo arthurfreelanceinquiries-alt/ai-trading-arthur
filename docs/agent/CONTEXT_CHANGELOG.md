@@ -1,4 +1,27 @@
-# CONTEXT_CHANGELOG — Handover Evolusi Konteks Antar-AI
+# CONTEXT_CHANGELOG — AI Trading Arthur
+
+## Revisi aktif, 3 Desember 2026
+
+Arthur meminta cakupan seluruh forex dan mengizinkan kripto serta saham Indonesia, kemudian memberi izin penyempurnaan repo langsung ke main. Review commit awal 9a55b4d menemukan cakupan dua pasangan, risiko meningkat, MVC statis, daily cap bertentangan, target label berbeda dan asumsi biaya minimum.
+
+Revisi yang berlaku adalah Plan v3.0 dan PRD v2.0. Dokumentasi mencakup:
+- Katalog tiga pasar dan laporan ketersediaan data.
+- Modal Rp1 juta gabungan dengan lokasi kas, reserve, settlement dan transfer.
+- Risiko dasar 0,25%, daily cap 1%, dua DD dengan risiko identik, profil lama sebagai tambahan nonaktif.
+- MVC per sinyal yang dihitung ulang setelah loss.
+- Formula net R konsisten untuk simulasi, label dan laporan, dengan spread dibukukan melalui fill.
+- Daily cap yang diperiksa sebelum menerima risiko baru.
+- UNKNOWN order, rekonsiliasi history, database kritis FULL dan JSONL turunan.
+- Validasi statistik dengan asumsi serta status INCONCLUSIVE.
+- Pekerjaan M0–M1 yang tidak bergantung keputusan notifikasi/bridge M4.
+
+Parameter strategi dan risiko adalah rancangan eksperimen. Implementasi engine, feed seluruh instrumen, tes produk, hasil historis dan hasil prospektif masih belum ada. Pada revisi ini hanya dokumentasi dan contoh perhitungannya yang diperiksa.
+
+Keputusan D-012–D-025 menggantikan bagian yang bertentangan pada D-001–D-011. Word awal, riset forex dan graf tetap menjadi bahan historis, masing-masing diberi penanda status.
+
+## Riwayat sebelum revisi tiga pasar
+
+Teks berikut merupakan catatan historis fase perencanaan sebelumnya. Parameter dan gate aktif berada pada dokumen versi baru.
 
 Dokumen ini mencatat **apa saja yang berubah dari satu fase/AI ke fase berikutnya** sejak dokumen awal `Rencana_AI_Trading_Arthur.docx`, sehingga AI penerus langsung memahami *mengapa* angka, strategi, dan arsitektur saat ini berbentuk demikian tanpa mengulang kesalahan atau kebingungan lama.
 

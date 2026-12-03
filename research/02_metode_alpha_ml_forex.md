@@ -1,5 +1,7 @@
 # Riset Metode Alpha, Machine Learning, & Pemodelan Kuantitatif untuk Forex dan Pasar Likuid
 
+> **Status historis per 3 Desember 2026.** Dokumen ini berasal dari riset forex Plan v2.1/PRD v1.1. Spesifikasi aktif mencakup tiga pasar pada [Plan v3.0](../PLAN_AI_TRADING_ARTHUR.md), [PRD v2.0](../PRD_AI_TRADING_ARTHUR.md) dan [keputusan pengganti](../docs/agent/DECISIONS.md). Angka risiko, pasangan, gate dan klaim verifikasi pada teks berikut merupakan konteks penelitian lama. Sebelum dipakai dalam implementasi, cocokkan isi sumber primer, tanggal serta cakupannya dengan [SOURCES](../docs/agent/SOURCES.md).
+
 > **Dokumen Riset #02 — Tim Riset Sistem AI Trading**
 > **Cakupan:** Kegagalan sistem AI/ML ritel & akademik, paradigma pemodelan yang terbukti di praktik kuantitatif, serta *feature engineering* dan formulasi target khusus pasar *Foreign Exchange* (FX).
 > **Prinsip Epistemik:** Setiap klaim ilmiah, metode, dan temuan empiris dalam dokumen ini merujuk pada sumber terverifikasi (*peer-reviewed journals*, *working papers*, dokumentasi regulator, dan riset praktisi institusional), serta memisahkan secara tegas antara **konsensus riset/praktisi** dengan **hype pemasaran/YouTube**.

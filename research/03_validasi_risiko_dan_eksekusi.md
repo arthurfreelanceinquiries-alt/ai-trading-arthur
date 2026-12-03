@@ -1,5 +1,7 @@
 # Riset Validasi Strategi AI, Pemodelan Eksekusi FX, dan Rekayasa Risiko Operasional
 
+> **Status historis per 3 Desember 2026.** Dokumen ini berasal dari riset forex Plan v2.1/PRD v1.1. Spesifikasi aktif mencakup tiga pasar pada [Plan v3.0](../PLAN_AI_TRADING_ARTHUR.md), [PRD v2.0](../PRD_AI_TRADING_ARTHUR.md) dan [keputusan pengganti](../docs/agent/DECISIONS.md). Angka risiko, pasangan, gate dan klaim verifikasi pada teks berikut merupakan konteks penelitian lama. Sebelum dipakai dalam implementasi, cocokkan isi sumber primer, tanggal serta cakupannya dengan [SOURCES](../docs/agent/SOURCES.md).
+
 Dokumen ini merangkum standar praktik industri *quantitative trading* dan rekayasa sistem *algorithmic trading* dalam tiga pilar utama: **(1) protokol validasi *backtest* modern dan mitigasi *overfitting***, **(2) pemodelan eksekusi dan biaya realistis di pasar Foreign Exchange (FX)**, serta **(3) manajemen risiko modal dan rekayasa keandalan operasional (*operational engineering*)**. Seluruh prinsip di bawah disarikan dari literatur akademik terverifikasi, dokumentasi *framework* produksi (*QuantConnect LEAN*, *NautilusTrader*, *skfolio*, *Freqtrade*), dokumen regulasi/industri (*SEC*, *FIA*, *BIS*), serta praktik manajer portofolio sistematis.
 
 ---

@@ -1,40 +1,74 @@
 # OPEN_TASKS — AI Trading Arthur
 
-## Gate Sebelum Coding (`M0`)
-- [ ] Konfirmasi dari Arthur atas 3 Keputusan Terbuka (`PRD_AI_TRADING_ARTHUR.md` Bagian 12):
-  1. Pengesahan **Dukascopy `.bi5` (`TickVault`/`dukascopy-python`)** 8–10 tahun BID+ASK + M1 sebagai sumber data primer (dikalibrasi profil MIFX Ultra Low & Standard).
-  2. Pemilihan kanal alert M4 (**Telegram Bot API** Rp0 vs log/desktop lokal).
-  3. Persetujuan memulai implementasi **M0–M1** secara lokal (`live_allowed = false`, `setoran = Rp0`).
-- [ ] *(Opsional sebelum M4)* Tentukan apakah akan menambahkan **modul *High-Impact Economic Calendar Blackout*** (jeda 15–30 menit sebelum/sesudah berita NFP/FOMC/CPI/ECB/BoJ) untuk melindungi SL sempit 7–14 pip.
+Spesifikasi aktif [Plan v3.0](../../PLAN_AI_TRADING_ARTHUR.md) dan [PRD v2.0](../../PRD_AI_TRADING_ARTHUR.md).
 
----
+## M0 — Konfigurasi dan katalog tiga pasar
 
-## Milestone M0 — Freeze & Scaffold (Minggu 1, Hari 1–2) `[READY setelah konfirmasi]`
-- [ ] Buat struktur paket Python `src/ai_trading/`, `configs/`, `tests/`, `artifacts/`.
-- [ ] Tulis `configs/PROTOCOL.json` (v1.1.0), `configs/broker_spec_mifx_ultralow.json`, dan `configs/broker_spec_mifx_std.json`.
-- [ ] Implementasikan `src/ai_trading/protocol.py` (loader + SHA-256 freeze verifier).
+- [ ] Buat pyproject dan paket Python minimal yang mudah dijalankan pada Linux.
+- [ ] Implementasikan loader protocol v2.0.0, validasi angka/profil/path dan run manifest.
+- [ ] Buat InstrumentSpec bertanggal, catalog snapshot serta coverage report.
+- [ ] Dukung impor CSV/Parquet untuk FOREX, CRYPTO dan IDX_EQUITY.
+- [ ] Uji simbol berulang pada venue berbeda, pagination fixture, perubahan status dan field yang belum diketahui.
+- [ ] Siapkan fixture sintetis berlabel per pasar, termasuk kurs, calendar dan spesifikasi biaya.
 
-## Milestone M1 — MVP End-to-End Trace (Minggu 1, Hari 3–7) `[PENDING M0]`
-- [ ] Implementasikan `strategy/base.py` & `strategy/donchian_m30.py` (Donchian 20 M30 + 4 gerbang Rp1M).
-- [ ] Implementasikan `risk/sizer.py` (Dual-Track `1,40%`/`2,25%`, Hard SL Cap, cek margin `1:100`, MVC) dan `risk/kill_switch.py` (DD 3% & 5%, `daily_loss_cap` terkalibrasi, `max_trades_per_day = 2`).
-- [ ] Implementasikan `ledger/journal.py` (append-only JSONL + SQLite WAL) dan `cli.py` (`trace-signal`).
-- [ ] Tulis & lulus 100% `tests/test_mechanics.py` (zero-lookahead/prefix invariance, UltraLow/Std, SL Cap, hash lock) dan `tests/test_reliability.py` (idempotency, WAL `kill -9` recovery).
+## M1 — Ledger, risiko dan trace
 
-## Milestone M2 — Data Dukascopy, Backtest M1-Subbar & Dashboard Riset Awal (Minggu 2) `[PENDING M1]`
-- [ ] Unduh & validasi data **Dukascopy `.bi5` 8–10 tahun** (`EUR/USD` + `USD/JPY` BID/ASK + sub-bar M1).
-- [ ] Implementasikan `data/quality.py` (gap, *price-collar*, holiday vs stale, `dual_breach_pct < 2%`).
-- [ ] Implementasikan `execution/adapters.py` (M1 sub-bar fill, slippage `spread+ATR`, rollover 17:00 ET) dan uji stress 2×, Delay +1 bar, serta Tail-Gap.
-- [ ] Bangun `dashboard/report_html.py` (HTML interaktif Plotly mandiri untuk ekuitas, drawdown, candlestick + marker skip).
+- [ ] Ledger persisten dengan posting berpasangan, kas tersedia, reservasi, aset, piutang/kewajiban dan transfer.
+- [ ] Validasi alokasi modal gabungan tepat Rp1 juta dan identitas trial terpisah.
+- [ ] Kalkulator quantity dengan minimum/step/notional, tick rounding, kas/margin venue dan MVC dinamis.
+- [ ] Risiko dasar 0,25%, daily cap 1%, dua entry/hari dan satu posisi global.
+- [ ] Jeda 3% dan 5% pada dua trial dengan risiko per transaksi identik.
+- [ ] Profil 1,40% dan 2,25% hanya sebagai konfigurasi tambahan nonaktif.
+- [ ] Satu fungsi fill/PnL/fee untuk simulator, label dan laporan. Spread/slippage pada fill tidak dibebankan ulang.
+- [ ] Target net 2R memakai planned risk dan biaya target yang konsisten.
+- [ ] CLI catalog import dan trace-signal per pasar, menunjukkan fill serta skip.
+- [ ] Regresi contoh PRD, termasuk Rp977.950 setelah loss dan daily remaining Rp1.000.
+- [ ] Jurnal, equity dan total kas/aset/biaya harus cocok eksak.
 
-## Milestone M3 — AI Meta-Filter, Validasi Statistik & Keputusan Gelombang 1/2 (Minggu 3–4) `[PENDING M2]`
-- [ ] Implementasikan `ai/features.py`, `ai/labeling.py` (Triple-Barrier sadar biaya), dan `ai/meta_filter.py` (Ridge / Logistic).
-- [ ] Implementasikan `validation/walk_forward.py` & `validation/stats.py` (`trial_registry.jsonl`, `DSR >= 0.95`, `WFE >= 50%`, `CPCV` `skfolio`, Stationary Block Bootstrap) + perluas `dashboard/report_html.py`.
-- [ ] Evaluasi Gelombang 1; buka *sealed holdout* 12 bulan **hanya 1×** jika lolos gate. Jika 0 kandidat lolos → bekukan **Protokol v2.0** (3 keluarga Gelombang 2 ramah-Rp1M) dengan *future holdout* baru.
+## M2 — Data nyata dan replay
 
-## Milestone M4 — Prospective Demo MT5 MIFX (`x86_64`) & Web Dashboard (Minggu 5+ → 6–12 Bulan) `[BLOCKED BY M3]`
-- [ ] Pasang MT5 demo MIFX via Wine (`mt5linux.sh` + `mt5linux` RPyC, fallback `DWX Connect`) di bawah `systemd`.
-- [ ] Jalankan shadow ledger paralel DD-3% & DD-5%, detektor **CUSUM & Wald SPRT**, alert Telegram/lokal, serta `dashboard/app.py` (`127.0.0.1`, SQLite `mode=ro`).
-- [ ] Jalankan pengujian *fault injection* dan akumulasi rekam jejak demo prospektif **6–12 bulan**.
+- [ ] Forex, ambil katalog sumber dan periksa Dukascopy sebagai kandidat feed. Catat hak penggunaan dan perbedaan venue.
+- [ ] Kripto, cocokkan daftar bursa dengan katalog venue, minimum order dan price increment aktual.
+- [ ] Saham, impor daftar BEI serta historis berlisensi/berkas yang asalnya diketahui. Ukur cakupan historis dan aksi korporasi.
+- [ ] Cache, rate limit, retry dan checkpoint download dengan laporan semua sumber yang gagal.
+- [ ] Event time/available_at, candle tertutup, kalender, DST, suspensi, maintenance dan stale feed.
+- [ ] Replay bid/ask atau model fill berlabel, OHLC ambiguity dan partial fill.
+- [ ] Biaya bertanggal, rounding, konversi, settlement dan transfer latency.
+- [ ] Fixed-order stress dan rerun dengan sizing ulang, termasuk pelanggaran risiko/seluruh order skip.
+- [ ] Laporan HTML lokal untuk coverage, kas lintas venue, PnL, DD dan reason skip.
 
-## Tahap 4 — Tinjauan Akun Riil `[BLOCKED BY M4 & REGULASI]`
-- [ ] Hanya ditinjau bila: (1) bukti demo 6–12 bln positif & lulus drift audit, (2) modal aktual `>= MVC`, dan (3) konfirmasi tertulis pialang/EA/BI (**PADG 26/2025 Pasal 32–33**) & klarifikasi BI BICARA 131 tersedia.
+## M3 — AI dan validasi
+
+- [ ] Donchian dasar/cash lebih dahulu, lalu fitur kausal dan label dari simulator yang sama.
+- [ ] Ridge dengan target net R. Logistic hanya pada trial yang mendefinisikan probabilitas serta seluruh outcome.
+- [ ] Walk-forward dengan seluruh transformasi fit pada train, purge interval label dan embargo.
+- [ ] Trial registry yang mengikutsertakan varian model, simbol, risiko dan parameter.
+- [ ] Holdout 12 bulan jika data memadai, catatan reveal persisten terpisah dari run folder.
+- [ ] Bootstrap paired stationary, sample adequacy, konsentrasi dan ketidakpastian.
+- [ ] Benchmark pasif saham/kripto dengan eksposur dijelaskan.
+- [ ] DSR/CPCV opsional dengan asumsi terdaftar. WFE undefined ditampilkan.
+- [ ] Status ELIGIBLE, INCONCLUSIVE atau REJECTED dengan alasan per kandidat dan kelas aset.
+
+## M4 — Prospektif dan adapter demo
+
+- [ ] Mulai pengumpulan feed serta shadow simulation setelah mekanika M2 stabil.
+- [ ] Pilih venue dan alokasi kas awal per trial sebelum replay/prospektif.
+- [ ] Verifikasi account type DEMO pada adapter broker demo sebelum order.
+- [ ] Uji intent/reserve/outbox dan UNKNOWN, rekonsiliasi orders+positions+history sebelum retry.
+- [ ] Uji restart pada send/ack/partial fill/cancel dan proteksi exit saat entry dijeda.
+- [ ] Dashboard read-only terpisah, localhost, menampilkan mode dan timestamp.
+- [ ] Pilih notifikasi lokal, kemudian Telegram bila akun/kanal sudah ditentukan.
+- [ ] Kalibrasi biaya aktual. Tambah CUSUM/SPRT hanya setelah model dan false-alarm budget ditetapkan.
+- [ ] Akumulasi data prospektif 6–12 bulan untuk sasaran horizon terkait.
+
+## Tinjauan riil per venue
+
+- [ ] Hasil yang memadai, kapasitas modal dan kerugian yang sanggup diterima ditinjau Arthur.
+- [ ] Verifikasi entitas, kontrak/produk, akses API dan kebolehan mekanisme order.
+- [ ] Jalur EA forex yang relevan mengklarifikasi PADG 32–33, termasuk cakupan skrip pribadi.
+- [ ] Cocokkan fee, pajak, margin, withdrawal dan spesifikasi akun aktual.
+- [ ] Aktivasi riil memerlukan keputusan eksplisit untuk akun, alokasi dan profil risiko tertentu.
+
+## Ketergantungan yang benar-benar masih terbuka
+
+Data historis seluruh instrumen, hak penggunaan data, sumber saham intraday, venue/akun spesifik dan alokasi kas untuk trial pasar nyata belum dipilih. Fixture dan impor lokal memungkinkan M0–M1 berjalan sambil ketergantungan tersebut diselesaikan.

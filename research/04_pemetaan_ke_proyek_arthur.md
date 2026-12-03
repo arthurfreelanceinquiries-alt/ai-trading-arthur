@@ -1,5 +1,7 @@
 # 04 — Pemetaan Riset Praktis ke Proyek AI Trading Arthur (Linux, Rp0, Modal Kecil & Regulasi)
 
+> **Status historis per 3 Desember 2026.** Dokumen ini berasal dari riset forex Plan v2.1/PRD v1.1. Spesifikasi aktif mencakup tiga pasar pada [Plan v3.0](../PLAN_AI_TRADING_ARTHUR.md), [PRD v2.0](../PRD_AI_TRADING_ARTHUR.md) dan [keputusan pengganti](../docs/agent/DECISIONS.md). Angka risiko, pasangan, gate dan klaim verifikasi pada teks berikut merupakan konteks penelitian lama. Sebelum dipakai dalam implementasi, cocokkan isi sumber primer, tanggal serta cakupannya dengan [SOURCES](../docs/agent/SOURCES.md).
+
 > **Dokumen Riset #04 — Pemetaan Lokal & Rekomendasi Aksi**  
 > **Target Proyek:** [PLAN_AI_TRADING_ARTHUR.md](../PLAN_AI_TRADING_ARTHUR.md) (Master Plan v2.0) & [PRD_AI_TRADING_ARTHUR.md](../PRD_AI_TRADING_ARTHUR.md) (PRD v1.0)  
 > **Masukan Lintas Riset:** [01_arsitektur_sistem_ai_trading.md](./01_arsitektur_sistem_ai_trading.md) (`@quant-arch`), [02_metode_alpha_ml_forex.md](./02_metode_alpha_ml_forex.md) (`@alpha-ml`), dan [03_validasi_risiko_dan_eksekusi.md](./03_validasi_risiko_dan_eksekusi.md) (`@validation-ops`)  

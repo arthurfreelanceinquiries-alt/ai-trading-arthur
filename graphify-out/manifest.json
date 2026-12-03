@@ -76,5 +76,15 @@
     "seen": 1796271833.6437767,
     "ast_hash": "de62bf7299a4cd95564813f90f5f16d9",
     "semantic_hash": "de62bf7299a4cd95564813f90f5f16d9"
+  },
+  "documentation_status": {
+    "status": "historical",
+    "marked_at": "2026-12-03",
+    "represents": "forex documents before Plan v3.0 / PRD v2.0",
+    "superseded_by": [
+      "../PLAN_AI_TRADING_ARTHUR.md",
+      "../PRD_AI_TRADING_ARTHUR.md"
+    ],
+    "regenerated": false
   }
 }

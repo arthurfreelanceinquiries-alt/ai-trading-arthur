@@ -1,5 +1,7 @@
 # Graph Report - AI TRADING ARTHUR  (2026-12-03)
 
+> **Graf historis.** Dibangun dari dokumen forex sebelum Plan v3.0 dan PRD v2.0. graph.json, graph.html, manifest dan cost mencerminkan proses lama. Isi dan relasi graf belum diregenerasi terhadap revisi tiga pasar. Gunakan [README](../README.md) dan [keputusan aktif](../docs/agent/DECISIONS.md) sebagai titik masuk pekerjaan.
+
 ## Corpus Check
 - Corpus is ~31,611 words - fits in a single context window. You may not need a graph.
 

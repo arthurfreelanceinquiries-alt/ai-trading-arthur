@@ -1,12 +1,15 @@
 # CURRENT_TASK
 
-- **status:** `ready`
-- **active_milestone:** `M0 — Freeze & Scaffold (Menunggu konfirmasi mulai coding)`
-- **summary:** Tahap perencanaan, riset swarm terverifikasi (01–04), kalibrasi penuh modal Rp1.000.000 (Plan v2.1 & PRD v1.1), spesifikasi Dashboard Visual Read-Only (FR-13), handover lintas-AI (`docs/agent/`), dan knowledge graph (`graphify-out/`) telah selesai dan diverifikasi.
-- **next_action:**
-  1. Konfirmasi 3 keputusan terbuka pada `PRD_AI_TRADING_ARTHUR.md` Bagian 12 (sumber data Dukascopy `.bi5` + kalibrasi MIFX, kanal alert Telegram/lokal untuk M4, dan izin mulai M0–M1 lokal dengan `live_allowed = false`).
-  2. Setelah disetujui, eksekusi Milestone **M0–M1**: scaffold `configs/PROTOCOL.json`, `configs/broker_spec_mifx_ultralow.json`, `configs/broker_spec_mifx_std.json`, Dual-Track `sizer.py`, `kill_switch.py`, `journal.py` (SQLite WAL), CLI `trace-signal`, serta `tests/test_mechanics.py` & `tests/test_reliability.py`.
-- **hard_constraints:**
-  - `live_allowed = false`, `setoran_riil = Rp0`.
-  - Dilarang menyentuh akun live atau mengirim order nyata.
-  - Gunakan `graphify query` terlebih dahulu sebelum membaca seluruh dokumen berulang kali agar hemat kuota/token.
+- status ready_for_implementation
+- active_milestone M0–M1, sesuai Plan v3.0 dan PRD v2.0
+- scope Forex seluruh pasangan yang ditemukan, kripto dan saham BEI, modal gabungan Rp1 juta
+- completed Revisi dokumentasi setelah review commit awal 9a55b4d
+- implementation_status Belum ada engine, configs runtime, tes produk atau hasil strategi
+- next_action Bangun katalog tiga pasar dan ledger gabungan, lalu kalkulator risiko serta CLI import/trace dengan fixture per pasar
+- default_risk 0,25% per transaksi, daily cap 1%, maksimum dua entry/hari dan satu posisi global
+- drawdown_trials 3% dan 5% dengan risiko per transaksi identik
+- legacy_risk_profiles 1,40% dan 2,25%, skenario tambahan nonaktif
+- current_modes RESEARCH, HISTORICAL_REPLAY, PROSPECTIVE_SHADOW, setoran riil Rp0
+- authority Arthur mengizinkan perubahan repositori dan pembaruan langsung main. Keputusan notifikasi atau bridge M4 tidak menjadi prasyarat mekanika M0–M1.
+- reading_order README, PROJECT_STATE, DECISIONS bagian keputusan aktif, OPEN_TASKS, bagian PRD yang dibutuhkan
+- historical_context Word awal, research/01–04 dan graphify-out berasal dari spesifikasi forex lama. Graph belum diperbarui dan tidak menentukan parameter runtime.

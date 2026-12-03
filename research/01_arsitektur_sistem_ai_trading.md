@@ -1,5 +1,7 @@
 # Arsitektur Sistem AI Trading End-to-End: Dari Framework Open-Source hingga Pola Produksi & Infrastruktur
 
+> **Status historis per 3 Desember 2026.** Dokumen ini berasal dari riset forex Plan v2.1/PRD v1.1. Spesifikasi aktif mencakup tiga pasar pada [Plan v3.0](../PLAN_AI_TRADING_ARTHUR.md), [PRD v2.0](../PRD_AI_TRADING_ARTHUR.md) dan [keputusan pengganti](../docs/agent/DECISIONS.md). Angka risiko, pasangan, gate dan klaim verifikasi pada teks berikut merupakan konteks penelitian lama. Sebelum dipakai dalam implementasi, cocokkan isi sumber primer, tanggal serta cakupannya dengan [SOURCES](../docs/agent/SOURCES.md).
+
 Dokumen ini merangkum hasil riset mendalam mengenai bagaimana praktisi *quantitative trading*, perusahaan *quant*, dan proyek *open-source* terkemuka merancang serta mengoperasikan sistem *AI/algorithmic trading* secara *end-to-end*. Seluruh klaim teknis, kapabilitas framework, dan temuan akademik merujuk pada dokumentasi resmi, repositori kode sumber, serta publikasi yang terverifikasi, dengan pemisahan tegas antara **fakta arsitektural yang terbukti** dan **hype/klaim yang masih rapuh**.
 
 ---

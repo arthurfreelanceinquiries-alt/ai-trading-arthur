@@ -1,8 +1,68 @@
 # DECISIONS — AI Trading Arthur
 
-Daftar keputusan arsitektural, matematis, dan operasional yang sudah disepakati dan diverifikasi. **AI penerus dilarang mengubah keputusan di bawah secara diam-diam**—setiap perubahan wajib dicatat sebagai revisi protokol baru (`PROTOCOL.json`) dan entri baru di dokumen ini serta `CONTEXT_CHANGELOG.md`.
+Tanggal revisi 3 Desember 2026. Keputusan aktif di bawah menggantikan bagian yang bertentangan pada D-001–D-011. Dasarnya adalah arahan Arthur untuk seluruh forex, kripto dan saham Indonesia, modal Rp1 juta, serta izin menyempurnakan repositori langsung ke main.
 
----
+## Keputusan aktif
+
+### D-012 — Cakupan tiga pasar
+
+Katalog meliputi seluruh pasangan forex yang ditemukan dari sumber terdaftar, kripto dan seluruh saham BEI. Pasangan dan venue tidak dikunci ke EURUSD/USDJPY atau MIFX. Setiap instrumen memiliki spesifikasi serta status ketersediaan data. Menggantikan batas D-004 dan asumsi cakupan pada D-003/D-008.
+
+### D-013 — Satu modal gabungan dan lokasi kas
+
+Modal per trial portofolio Rp1.000.000. Alokasi awal venue harus berjumlah tepat modal itu. Kas, reserved, settlement, margin dan transfer dicatat per venue. Trial pembanding mempunyai ledger terpisah dan dilabeli. Dana yang sama tidak dapat dipakai dua kali.
+
+### D-014 — Risiko dasar kembali 0,25%
+
+Risiko rencana dasar 0,25% ekuitas per transaksi. Daily cap 1%, maksimum dua entry per hari serta satu posisi global merupakan asumsi awal eksperimen. Profil 1,40% dan 2,25% historis nonaktif secara default. Menggantikan D-003 sebagai default. Banyak skip adalah keluaran kelayakan yang harus dilaporkan.
+
+### D-015 — Perbandingan drawdown yang sebanding
+
+Trial DD 3% dan 5% memakai sinyal dan risiko per transaksi yang sama. Profil risiko tambahan menjadi trial terpisah. Ini memungkinkan dampak ambang jeda diukur tanpa sekaligus mengganti ukuran risiko.
+
+### D-016 — Risiko dan MVC dinamis
+
+Sebelum entry, anggaran dibatasi per-trade, sisa harian dan sisa DD serta dana venue. MVC diperbarui setelah fill, biaya, kurs dan perubahan ekuitas. Contoh Rp980.000 pada spesifikasi lama merupakan risk_only_mvc untuk satu sinyal. Setelah loss Rp22.050, saldo Rp977.950 gagal untuk sinyal identik pada risiko 2,25%.
+
+### D-017 — Satu definisi biaya, net R dan label
+
+Harga executable sudah mencerminkan spread dan slippage yang dimasukkan pada fill. Biaya eksplisit dibukukan sekali. Target net kR memakai seluruh planned risk dan biaya target. Label AI memakai exit yang sama dengan strategi serta mencakup time exit. Menggantikan rumus label pada PRD v1.1/Plan v2.1.
+
+### D-018 — Ledger utama dan order ambigu
+
+SQLite WAL dengan synchronous=FULL dipakai untuk state kritis. JSONL diturunkan dari database. Intent serta reserve disimpan sebelum send. UNKNOWN memblokir retry hingga rekonsiliasi order, posisi dan riwayat fill. Tidak ada klaim exactly-once tanpa dukungan venue. Memperinci D-010.
+
+### D-019 — Strategi, kalender dan ukuran per produk
+
+Baseline H1 forex/kripto, D1 saham ketika data intraday belum ada, Donchian20, ATR14, stop 1,5 ATR, target net 2R dan time exit 12 candle aktif. Semuanya merupakan hipotesis awal. Kripto spot dan saham tunai menjadi jalur awal. Kontrak lain mendapat status adapter tersendiri. Cutoff forex tidak diterapkan ke saham/kripto. Menggantikan kewajiban M30, SL band dan cutoff universal D-003/D-007.
+
+### D-020 — AI sesudah mekanika dapat diperiksa
+
+Ridge memprediksi net R dan menerima/melewatkan sinyal. Logistic menjadi trial dengan definisi seluruh outcome. AI tidak mengubah risiko atau mode riil. HMM/LightGBM dan detektor sekuensial memerlukan kebutuhan serta estimator yang dijelaskan sebelum ditambahkan. Mempertahankan tujuan isolasi D-005 dengan spesifikasi yang bisa diuji.
+
+### D-021 — Bukti statistik dan status tidak pasti
+
+Trial registry, pemisahan waktu, purge, holdout terpisah dan biaya menjadi inti. DSR/CPCV merupakan audit tambahan yang diaktifkan per protokol. WFE undefined dilaporkan. Parameter sampel dan bootstrap menjadi asumsi eksperimen, dengan sensitivity report. Menggantikan kewajiban gate universal pada D-009.
+
+### D-022 — Biaya venue harus mempunyai bukti aktual
+
+Tarif promosi adalah indikasi awal. Profil terkalibrasi memerlukan distribusi quote, rounding fee, tanggal, ukuran dan akun yang sesuai. Stress fixed-order dibedakan dari rerun sizing. Ketahanan tidak disimpulkan dari hilangnya seluruh transaksi di bawah biaya lebih tinggi.
+
+### D-023 — Mode penelitian dan akses riil per pasar
+
+Setoran selama tahap penelitian Rp0. LIVE nonaktif pada profil awal. Penggunaan EA forex dalam cakupan PADG ditinjau sesuai pasalnya, termasuk cakupan skrip pribadi yang masih perlu klarifikasi. Jalur kripto dan saham mempunyai pemeriksaan venue/produk/akses tersendiri. Menggantikan generalisasi aturan forex ke seluruh proyek pada D-001.
+
+### D-024 — Status sumber dan graf historis
+
+Riset 01–04, Word awal dan graphify-out merupakan riwayat spesifikasi forex. Tautan yang terbuka belum membuktikan semua klaim isinya. Dokumen aktif adalah README, Plan v3.0, PRD v2.0 dan handover ini. Graf tidak wajib dibaca sebelum bekerja dan belum merepresentasikan revisi ini.
+
+### D-025 — Ketergantungan tahap implementasi
+
+M0–M1 membangun katalog, akuntansi dan trace tiga pasar dengan fixture serta impor lokal. Notifikasi M4, pilihan bridge dan feed seluruh instrumen diselesaikan pada tahap yang membutuhkannya. Izin Arthur pada turn ini mencakup penyempurnaan repo dan pembaruan main. Tidak ada produk trading atau hasil tes engine yang diklaim selesai dalam revisi dokumentasi ini.
+
+## Riwayat keputusan D-001–D-011
+
+Teks berikut disimpan sebagai riwayat Plan v2.1/PRD v1.1. Jika bertentangan dengan keputusan aktif di atas, gunakan keputusan penggantinya.
 
 ## D-001 — Mode Simulasi & Zero Real-Money Risk (`live_allowed = false`)
 - **Keputusan:** Seluruh fase M0–M4 berjalan dengan **setoran dana riil = Rp0** dan `live_allowed = false`. Tidak ada *auto-promotion* ke akun live.
