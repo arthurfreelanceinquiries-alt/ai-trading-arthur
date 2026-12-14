@@ -14,6 +14,8 @@ Riset dan simulasi AI untuk seluruh pasangan forex, kripto, dan saham Indonesia 
 | [Pekerjaan berikutnya](docs/agent/OPEN_TASKS.md) | Checklist implementasi yang dapat dimulai |
 | [Keadaan proyek](docs/agent/PROJECT_STATE.md) | Status aktual dan batas pekerjaan yang telah selesai |
 | [Sumber](docs/agent/SOURCES.md) | Rujukan primer, cakupan klaim dan kekurangan bukti |
+| [Sumber](docs/agent/SOURCES.md) | Rujukan primer, cakupan klaim dan kekurangan bukti |
+| [Quant Research Engine Integration](docs/agent/QUANT_RESEARCH_ENGINE_INTEGRATION.md) | Arsitektur integrasi AI research agents, strategy builder, test/review gates, backtest workers dan verdict ke proyek utama |
 
 ## Lingkup
 
