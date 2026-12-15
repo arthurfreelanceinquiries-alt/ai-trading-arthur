@@ -48,7 +48,7 @@ Dokumen ini mencatat **apa saja yang berubah dari satu fase/AI ke fase berikutny
 ### Fase 4 — Penyesuaian Total untuk Modal Rp1.000.000 (`PLAN` v2.1 & `PRD` v1.1)
 - **Mengapa Berubah Lagi:** User meminta *"sesuaikan semua strategi dengan modal 1 juta rupiah"*. Audit matematis menemukan 3 konflik fatal pada rancangan v2.0/v1.0:
   1. `0,25%` (`Rp2.500`) masih membuat Track B ter-skip 100% — bahkan biaya masuk MIFX Standard saja `~Rp2.800`.
-  2. Wacana **H4/D1 di Gelombang 2** (SL 50–90 pip = rugi `Rp72.100–Rp128.100` pada `0,01` lot) **mustahil di Rp1 juta** karena satu kali kalah langsung menembus kill-switch DD 3% (`Rp30.000`) maupun DD 5% (`Rp50.000`).
+  2. Wacana **H4/D1 di Gelombang 2** (SL 50–90 pip = rugi `Rp72.100–Rp128.100` pada `0,01` lot) **mustahil di Rp1 juta** karena satu kali kalah langsung menembus kill-switch DD 3% (Rp30.000) maupun DD 5% (Rp50.000).
   3. **Bug `daily_loss_cap = 1%` (`Rp10.000`):** Akan langsung memicu `HALTED_DAILY_CAP` pada setiap kekalahan pertama.
 - **Perubahan Terkunci pada v2.1 / v1.1:**
   - **Profil DD-5% (Utama):** Risiko dinaikkan terukur ke **`2,25%` (`Rp22.500`)**, `daily_loss_cap = 2,50%` (`Rp25.000`), `max_trades_per_day = 2`, Hard SL Cap **`14,0 pip` Ultra Low** (`MVC = Rp980.000 < Rp1 juta`) / **`13,0 pip` Standard** (bertahan ≥ 2 SL beruntun).
@@ -88,7 +88,18 @@ Arthur menyetujui pembuatan spesifikasi dashboard terpisah sebelum implementasi 
 - Information architecture dan 11 halaman (Overview, Research Pipeline, Hypotheses, Candidates, Backtests, Performance, Validation, Coverage, Portfolio/Ledger, System Health, Audit Log).
 - Detail komponen, status/empty/degraded states, provenance, timezone, currency dan aturan responsive/accessibility.
 - Kontrak API read-only provisional, batas proses terpisah, SQLite WAL read-only dan loopback binding.
-- Security/reliability gates serta delivery bertahap: static canonical reports M2, research views M3, functional local cockpit M4, worker/agent views M5–M6.
+- Security/reliability gates serta delivery bertahap: static canonical reports M2, research views M3, functional local cockpit M4.
 - Non-goals eksplisit: tidak ada order, risk/config mutation, credentials, LIVE activation, public hosting atau angka demo yang menyamar sebagai data nyata.
 
 Blueprint ini adalah artefak desain saja. Dashboard runtime, API, endpoint, database schema, dan tes keamanan belum diimplementasikan atau diverifikasi. Prioritas coding tetap reconnaissance dan M0–M1; dashboard runtime tidak boleh dibangun terhadap kontrak data yang belum stabil.
+
+## Revisi 15 Desember 2026 — Antigravity Execution Plan v1.0
+
+Atas persetujuan Arthur, dibuat `ANTIGRAVITY_EXECUTION_PLAN.md` sebagai handoff eksekusi khusus Antigravity. Dokumen ini:
+- Menetapkan ATX-000 sebagai reconnaissance wajib sebelum scaffolding atau perubahan runtime.
+- Memecah M0 menjadi konfigurasi/protocol, InstrumentSpec/catalog/coverage dan CLI integration dengan acceptance criteria.
+- Memecah M1 menjadi ledger/accounting, risk/MVC, canonical fill/cost/PnL dan trace integration.
+- Menentukan evidence labels, testing protocol, Git workflow, checkpoint/handover template dan stop conditions.
+- Menahan M2–M7 sampai dependency dan exit gates milestone sebelumnya terpenuhi.
+
+Pembaruan ini hanya menambah instruksi dan handover dokumentasi. Tidak ada implementasi runtime atau milestone yang dinyatakan selesai.
