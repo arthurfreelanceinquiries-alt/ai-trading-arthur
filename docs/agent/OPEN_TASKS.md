@@ -1,10 +1,10 @@
 # OPEN_TASKS — AI Trading Arthur
 
-Spesifikasi aktif [PRD v3.0](../../PRD_AI_TRADING_ARTHUR.md), [Master Plan v4.0](../../PLAN_AI_TRADING_ARTHUR.md), [Master Blueprint v4.0](../../MASTER_BLUEPRINT_PLAN.md), dan [Dashboard Blueprint v1.0](../../DASHBOARD_BLUEPRINT.md). Ikuti [AGENTS.md](../../AGENTS.md) dan [SKILLS.md](../../SKILLS.md).
+Spesifikasi aktif [PRD v3.0](../../PRD_AI_TRADING_ARTHUR.md), [Master Plan v4.0](../../PLAN_AI_TRADING_ARTHUR.md), [Master Blueprint v4.0](../../MASTER_BLUEPRINT_PLAN.md), [Dashboard Blueprint v1.0](../../DASHBOARD_BLUEPRINT.md), dan [Antigravity Execution Plan v1.0](../../ANTIGRAVITY_EXECUTION_PLAN.md). Ikuti [AGENTS.md](../../AGENTS.md) dan [SKILLS.md](../../SKILLS.md).
 
 ## Urutan prioritas
 
-Jangan mulai agent swarm, arbitrary generated Python, dashboard runtime terhadap schema yang belum stabil, atau worker farm sebelum fondasi serial deterministik, ledger dan replay terbukti. Task pertama tetap M0–M1. Dashboard design sudah dispesifikasikan; implementasi fungsional mengikuti dependency M2–M4.
+Task Antigravity pertama adalah **ATX-000 repository reconnaissance** sesuai execution plan. Jangan membuat scaffolding sebelum memeriksa tree, runtime, working tree, dependency, schema, tests dan CI. Setelah reconnaissance disetujui oleh acceptance gate, lanjutkan M0 lalu M1. Jangan mulai agent swarm, arbitrary generated Python, dashboard runtime terhadap schema yang belum stabil, atau worker farm sebelum fondasi serial deterministik, ledger dan replay terbukti. Dashboard design sudah dispesifikasikan; implementasi fungsional mengikuti dependency M2–M4.
 
 ## M0 — Konfigurasi dan katalog tiga pasar
 
