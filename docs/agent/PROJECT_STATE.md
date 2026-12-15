@@ -1,6 +1,6 @@
 # PROJECT_STATE — AI Trading Arthur
 
-Tanggal pembaruan: 15 Desember 2026. Dokumen aktif: PRD v3.0 addendum, Master Plan v4.0, Master Blueprint v4.0, AGENTS.md dan SKILLS.md. Keputusan produk D-012–D-025 tetap berlaku.
+Tanggal pembaruan: 15 Desember 2026. Dokumen aktif: PRD v3.0 addendum, Master Plan v4.0, Master Blueprint v4.0, Dashboard Blueprint v1.0, AGENTS.md dan SKILLS.md. Keputusan produk D-012–D-025 tetap berlaku.
 
 ## Keadaan aktual
 
@@ -12,11 +12,12 @@ Tanggal pembaruan: 15 Desember 2026. Dokumen aktif: PRD v3.0 addendum, Master Pl
 | Quant Research Engine | Sudah dispesifikasikan; belum diimplementasikan |
 | Research agents | Role dan authority boundary sudah dispesifikasikan; belum diimplementasikan |
 | StrategySpec / candidate registry | Kebutuhan dan schema minimum didokumentasikan; belum diimplementasikan |
+| Dashboard UX / architecture | Dashboard Blueprint v1.0 dibuat; design/specification only |
+| Dashboard runtime / API | Belum diimplementasikan atau diverifikasi |
 | Runtime engine / package | Belum diverifikasi tersedia |
 | Product tests / CI | Belum diverifikasi tersedia |
 | Historical market datasets | Belum diverifikasi diunduh, berizin, atau tervalidasi |
 | Backtest workers | Belum diimplementasikan |
-| Dashboard | Spesifikasi read-only; belum diverifikasi implementasinya |
 | Broker/demo adapters | Belum terhubung atau diverifikasi |
 | Historical/prospective strategy results | Belum ada hasil empiris proyek yang terverifikasi |
 | Real-money deposits | Rp0; LIVE disabled |
@@ -45,15 +46,16 @@ Dokumen, arsitektur dan rencana bukan bukti engine sudah berjalan. Status IMPLEM
 6. M6: role-limited AI research-agent orchestration.
 7. M7: 6–12 bulan prospective evidence dan venue-specific operational review.
 
-Detail task dan exit gates berada di [OPEN_TASKS](OPEN_TASKS.md) dan [Master Blueprint](../../MASTER_BLUEPRINT_PLAN.md).
+Detail task dan exit gates berada di [OPEN_TASKS](OPEN_TASKS.md), [Master Blueprint](../../MASTER_BLUEPRINT_PLAN.md), dan [Dashboard Blueprint](../../DASHBOARD_BLUEPRINT.md).
 
 ## Status dokumentasi
 
-Pada revisi 15 Desember 2026 dibuat/ diperbarui:
+Pada revisi 15 Desember 2026 dibuat/diperbarui:
 - PRD v3.0 addendum untuk FR-14–FR-23.
 - Master Plan v4.0 extension.
 - Master Blueprint v4.0 lengkap M0–M7.
+- Dashboard Blueprint v1.0 (UX, page specs, provisional read-only API contract, security dan delivery dependencies).
 - AGENTS.md dan SKILLS.md.
 - README dan handover status.
 
-Tidak ada klaim implementasi engine atau pengujian runtime yang dibuat oleh perubahan dokumentasi ini.
+Tidak ada klaim implementasi engine, dashboard runtime, atau pengujian runtime yang dibuat oleh perubahan dokumentasi ini.
