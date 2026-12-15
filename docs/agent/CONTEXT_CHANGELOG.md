@@ -66,3 +66,19 @@ Dokumen ini mencatat **apa saja yang berubah dari satu fase/AI ke fase berikutny
 ## Poin Belum Diputuskan (Siap Dikonfirmasi Sebelum M0–M1)
 1. Konfirmasi 3 Keputusan Terbuka pada `PRD` Bagian 12 (sumber Dukascopy `.bi5`, kanal alert M4 Telegram vs lokal, izin mulai coding M0–M1 lokal).
 2. Opsional penambahan modul *High-Impact Economic Calendar Blackout* (jeda 15–30 menit sekitar berita tier-1).
+
+
+---
+
+## Revisi 15 Desember 2026 — Integrated Quant Research Engine
+
+Arthur menyetujui integrasi workflow riset strategi dari referensi video ke dalam AI Trading Arthur. Ini bukan aplikasi kedua dan tidak mengubah parameter baseline D-012–D-025.
+
+Dokumentasi yang ditambahkan/diperbarui:
+- PRD v3.0 addendum: FR-14–FR-23 untuk hypothesis registry, StrategySpec, candidate builder, mandatory gates, immutable trials, canonical backtest, validation, verdict, bounded workers dan read-only research dashboard.
+- Master Plan v4.0 extension dan MASTER_BLUEPRINT_PLAN.md: arsitektur end-to-end, control/research/simulation/operations/safety planes, UI, M0–M7 dan exit gates.
+- AGENTS.md: operating contract, authority boundaries, safety, workflow dan reporting.
+- SKILLS.md: 13 skills dari repository reconnaissance sampai release/handover.
+- README, PROJECT_STATE, OPEN_TASKS dan .agent/CURRENT_TASK diperbarui untuk handoff implementasi.
+
+Perubahan ini adalah dokumentasi saja. Tidak ada engine, sandbox, worker, agent orchestration, dashboard, adapter, data historis, test produk, atau hasil strategi yang dinyatakan selesai. Prioritas implementasi tetap reconnaissance lalu M0–M1; arbitrary generated Python dan parallel workers ditunda sampai prasyarat keamanan/determinisme terpenuhi.
