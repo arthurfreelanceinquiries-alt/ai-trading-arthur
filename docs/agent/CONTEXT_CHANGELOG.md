@@ -67,7 +67,6 @@ Dokumen ini mencatat **apa saja yang berubah dari satu fase/AI ke fase berikutny
 1. Konfirmasi 3 Keputusan Terbuka pada `PRD` Bagian 12 (sumber Dukascopy `.bi5`, kanal alert M4 Telegram vs lokal, izin mulai coding M0–M1 lokal).
 2. Opsional penambahan modul *High-Impact Economic Calendar Blackout* (jeda 15–30 menit sekitar berita tier-1).
 
-
 ---
 
 ## Revisi 15 Desember 2026 — Integrated Quant Research Engine
@@ -82,3 +81,14 @@ Dokumentasi yang ditambahkan/diperbarui:
 - README, PROJECT_STATE, OPEN_TASKS dan .agent/CURRENT_TASK diperbarui untuk handoff implementasi.
 
 Perubahan ini adalah dokumentasi saja. Tidak ada engine, sandbox, worker, agent orchestration, dashboard, adapter, data historis, test produk, atau hasil strategi yang dinyatakan selesai. Prioritas implementasi tetap reconnaissance lalu M0–M1; arbitrary generated Python dan parallel workers ditunda sampai prasyarat keamanan/determinisme terpenuhi.
+
+## Revisi 15 Desember 2026 — Dashboard Blueprint v1.0
+
+Arthur menyetujui pembuatan spesifikasi dashboard terpisah sebelum implementasi UI. Dokumen `DASHBOARD_BLUEPRINT.md` menetapkan:
+- Information architecture dan 11 halaman (Overview, Research Pipeline, Hypotheses, Candidates, Backtests, Performance, Validation, Coverage, Portfolio/Ledger, System Health, Audit Log).
+- Detail komponen, status/empty/degraded states, provenance, timezone, currency dan aturan responsive/accessibility.
+- Kontrak API read-only provisional, batas proses terpisah, SQLite WAL read-only dan loopback binding.
+- Security/reliability gates serta delivery bertahap: static canonical reports M2, research views M3, functional local cockpit M4, worker/agent views M5–M6.
+- Non-goals eksplisit: tidak ada order, risk/config mutation, credentials, LIVE activation, public hosting atau angka demo yang menyamar sebagai data nyata.
+
+Blueprint ini adalah artefak desain saja. Dashboard runtime, API, endpoint, database schema, dan tes keamanan belum diimplementasikan atau diverifikasi. Prioritas coding tetap reconnaissance dan M0–M1; dashboard runtime tidak boleh dibangun terhadap kontrak data yang belum stabil.
