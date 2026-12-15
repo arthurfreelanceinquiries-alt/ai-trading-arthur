@@ -1,48 +1,59 @@
 # PROJECT_STATE — AI Trading Arthur
 
-Tanggal 3 Desember 2026. Spesifikasi aktif Plan v3.0 dan PRD v2.0.
+Tanggal pembaruan: 15 Desember 2026. Dokumen aktif: PRD v3.0 addendum, Master Plan v4.0, Master Blueprint v4.0, AGENTS.md dan SKILLS.md. Keputusan produk D-012–D-025 tetap berlaku.
 
 ## Keadaan aktual
 
-| Bagian | Status |
+| Area | Status |
 | --- | --- |
-| Tujuan dan modal | Satu portofolio gabungan Rp1.000.000, sasaran evaluasi 6–12 bulan |
-| Pasar | Forex seluruh pasangan yang ditemukan, kripto dan semua saham BEI |
-| Dokumen aktif | README, Plan v3.0, PRD v2.0 dan keputusan pengganti |
-| Engine dan konfigurasi runtime | Belum dibuat |
-| Tes produk dan CI | Belum dibuat |
-| Dataset pasar | Belum diunduh atau diverifikasi oleh implementasi proyek |
-| Akun dan adapter demo | Belum terhubung |
-| Hasil historis/prospektif | Belum ada |
-| Dana riil untuk pengujian | Rp0 |
-| Izin repositori | Arthur mengizinkan perubahan serta pembaruan langsung ke main |
+| Product scope | Tiga pasar; modal gabungan Rp1.000.000 |
+| Baseline risk | 0,25%/trade; daily cap 1%; max 2 entry/day; max 1 posisi global |
+| Drawdown trials | 3% dan 5%, risiko per trade identik |
+| Quant Research Engine | Sudah dispesifikasikan; belum diimplementasikan |
+| Research agents | Role dan authority boundary sudah dispesifikasikan; belum diimplementasikan |
+| StrategySpec / candidate registry | Kebutuhan dan schema minimum didokumentasikan; belum diimplementasikan |
+| Runtime engine / package | Belum diverifikasi tersedia |
+| Product tests / CI | Belum diverifikasi tersedia |
+| Historical market datasets | Belum diverifikasi diunduh, berizin, atau tervalidasi |
+| Backtest workers | Belum diimplementasikan |
+| Dashboard | Spesifikasi read-only; belum diverifikasi implementasinya |
+| Broker/demo adapters | Belum terhubung atau diverifikasi |
+| Historical/prospective strategy results | Belum ada hasil empiris proyek yang terverifikasi |
+| Real-money deposits | Rp0; LIVE disabled |
+| Repository write authority | Pemilik mengizinkan dokumentasi/perubahan langsung ke main |
 
-Validasi dokumen mencakup konsistensi parameter, contoh aritmetika, konfigurasi JSON dan tautan lokal. Pemeriksaan tersebut terpisah dari tes engine yang akan dibangun.
+Dokumen, arsitektur dan rencana bukan bukti engine sudah berjalan. Status IMPLEMENTED/TESTED/VERIFIED hanya boleh diperbarui dengan bukti kode dan hasil perintah/test aktual.
 
-## Profil awal
+## Profil baseline
 
 - Risiko 0,25% dari ekuitas terkini.
 - Batas rugi harian 1% ekuitas awal hari, timezone Asia/Jakarta.
 - Maksimum dua entry per hari dan satu posisi terbuka untuk seluruh portofolio.
-- Dua trial drawdown 3% dan 5% memakai profil risiko yang sama.
+- Dua trial drawdown 3% dan 5% memakai profil risiko sama.
 - Skenario lama 1,40% dan 2,25% nonaktif secara default.
-- Kas tersedia, dana dipesan dan dana belum selesai dicatat per venue.
-- Kripto spot dan saham tunai menjadi asumsi awal. Produk lain dicatat dengan status kemampuan adapter.
+- Satu modal gabungan Rp1 juta dengan kas/reserve/settlement per venue.
+- Kripto spot dan saham tunai sebagai jalur awal; produk lain membutuhkan adapter kontrak terverifikasi.
+- Mode RESEARCH, HISTORICAL_REPLAY dan PROSPECTIVE_SHADOW; LIVE nonaktif.
 
-Sumber aktual untuk seluruh pasar, hak penggunaan data, biaya venue, aturan akun dan akses otomasi masih perlu diverifikasi ketika adapter dibangun.
+## Urutan kerja yang berlaku
 
-## Urutan pekerjaan
+1. M0–M1: konfigurasi, katalog, ledger, risk/MVC, fill/cost/PnL dan CLI trace.
+2. M2: ingestion, data quality, kalender, causal replay, coverage dan report.
+3. M3: StrategySpec, candidate registry, test gates, QRE MVP, Ridge MetaFilter dan walk-forward.
+4. M4: prospective shadow dan dashboard read-only.
+5. M5: bounded local process workers setelah serial/parallel equivalence.
+6. M6: role-limited AI research-agent orchestration.
+7. M7: 6–12 bulan prospective evidence dan venue-specific operational review.
 
-1. M0 memvalidasi konfigurasi dan katalog tiga pasar, termasuk impor CSV.
-2. M1 menelusuri sinyal per pasar melalui fee, stop, ukuran, kas, reserve, MVC dan jurnal.
-3. M2 mengumpulkan data nyata bertahap serta menjalankan replay dan laporan cakupan.
-4. M3 menguji filter AI setelah baseline serta ledger dapat direkonsiliasi.
-5. M4 mengumpulkan data prospektif dan shadow simulation setelah mekanika stabil.
+Detail task dan exit gates berada di [OPEN_TASKS](OPEN_TASKS.md) dan [Master Blueprint](../../MASTER_BLUEPRINT_PLAN.md).
 
-Detail ada di [OPEN_TASKS](OPEN_TASKS.md). Pilihan notifikasi, framework visual dan bridge broker diselesaikan saat tahap tersebut membutuhkan.
+## Status dokumentasi
 
-## Riwayat
+Pada revisi 15 Desember 2026 dibuat/ diperbarui:
+- PRD v3.0 addendum untuk FR-14–FR-23.
+- Master Plan v4.0 extension.
+- Master Blueprint v4.0 lengkap M0–M7.
+- AGENTS.md dan SKILLS.md.
+- README dan handover status.
 
-Commit awal 9a55b4d memuat Plan v2.1, PRD v1.1 dan riset forex. Revisi aktif memperbaiki lingkup, risiko, modal setelah kerugian, daily cap, target net R dan pencatatan biaya.
-
-Dokumen Word di root dan graf pengetahuan lama menjadi referensi historis. Riset terdahulu yang disebut pada dokumen historis belum diimpor sebagai hasil eksperimen proyek ini.
+Tidak ada klaim implementasi engine atau pengujian runtime yang dibuat oleh perubahan dokumentasi ini.
