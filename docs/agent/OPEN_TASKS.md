@@ -1,14 +1,19 @@
 # OPEN_TASKS — AI Trading Arthur
 
-Spesifikasi aktif [Plan v3.0](../../PLAN_AI_TRADING_ARTHUR.md) dan [PRD v2.0](../../PRD_AI_TRADING_ARTHUR.md).
+Spesifikasi aktif [PRD v3.0](../../PRD_AI_TRADING_ARTHUR.md), [Master Plan v4.0](../../PLAN_AI_TRADING_ARTHUR.md), dan [Master Blueprint v4.0](../../MASTER_BLUEPRINT_PLAN.md). Ikuti [AGENTS.md](../../AGENTS.md) dan [SKILLS.md](../../SKILLS.md).
+
+## Urutan prioritas
+
+Jangan mulai agent swarm, arbitrary generated Python, atau worker farm sebelum fondasi serial deterministik, ledger dan replay terbukti. Task pertama tetap M0–M1.
 
 ## M0 — Konfigurasi dan katalog tiga pasar
 
-- [ ] Buat pyproject dan paket Python minimal yang mudah dijalankan pada Linux.
-- [ ] Implementasikan loader protocol v2.0.0, validasi angka/profil/path dan run manifest.
+- [ ] Periksa tree/runtime dan working tree; jangan mengasumsikan package belum ada sebelum reconnaissance.
+- [ ] Buat pyproject dan paket Python minimal yang mudah dijalankan pada Linux bila memang belum ada.
+- [ ] Implementasikan loader protocol, validasi angka/profil/path dan immutable run manifest.
 - [ ] Buat InstrumentSpec bertanggal, catalog snapshot serta coverage report.
 - [ ] Dukung impor CSV/Parquet untuk FOREX, CRYPTO dan IDX_EQUITY.
-- [ ] Uji simbol berulang pada venue berbeda, pagination fixture, perubahan status dan field yang belum diketahui.
+- [ ] Uji simbol berulang pada venue berbeda, pagination fixture, perubahan status dan field UNKNOWN.
 - [ ] Siapkan fixture sintetis berlabel per pasar, termasuk kurs, calendar dan spesifikasi biaya.
 
 ## M1 — Ledger, risiko dan trace
@@ -37,38 +42,64 @@ Spesifikasi aktif [Plan v3.0](../../PLAN_AI_TRADING_ARTHUR.md) dan [PRD v2.0](..
 - [ ] Fixed-order stress dan rerun dengan sizing ulang, termasuk pelanggaran risiko/seluruh order skip.
 - [ ] Laporan HTML lokal untuk coverage, kas lintas venue, PnL, DD dan reason skip.
 
-## M3 — AI dan validasi
+## M3 — QRE MVP dan AI MetaFilter
 
-- [ ] Donchian dasar/cash lebih dahulu, lalu fitur kausal dan label dari simulator yang sama.
-- [ ] Ridge dengan target net R. Logistic hanya pada trial yang mendefinisikan probabilitas serta seluruh outcome.
-- [ ] Walk-forward dengan seluruh transformasi fit pada train, purge interval label dan embargo.
-- [ ] Trial registry yang mengikutsertakan varian model, simbol, risiko dan parameter.
-- [ ] Holdout 12 bulan jika data memadai, catatan reveal persisten terpisah dari run folder.
-- [ ] Bootstrap paired stationary, sample adequacy, konsentrasi dan ketidakpastian.
+- [ ] Hypothesis Registry dan StrategySpec schema/version/hash.
+- [ ] Declarative strategy templates/DSL; jangan izinkan arbitrary generated Python sebelum sandbox tersedia.
+- [ ] Candidate Registry dan immutable artifact manifest.
+- [ ] Mandatory schema, compile/static, unit, contract, deterministic fixture dan prefix-invariance tests.
+- [ ] Append-only trial registry termasuk failed/aborted/incomplete trials.
+- [ ] Ridge MetaFilter dengan target net R; Logistic hanya trial pembanding dengan outcome lengkap.
+- [ ] Walk-forward, train-only preprocessing, purge/embargo, holdout single-reveal.
+- [ ] Paired stationary bootstrap, sample adequacy, konsentrasi dan uncertainty report.
 - [ ] Benchmark pasif saham/kripto dengan eksposur dijelaskan.
-- [ ] DSR/CPCV opsional dengan asumsi terdaftar. WFE undefined ditampilkan.
-- [ ] Status ELIGIBLE, INCONCLUSIVE atau REJECTED dengan alasan per kandidat dan kelas aset.
+- [ ] DSR/CPCV opsional sesuai protokol; WFE undefined harus dilaporkan.
+- [ ] Verdict DRAFT/BLOCKED/REJECTED_FOR_TEST_FAILURE/INCOMPLETE/REJECTED/INCONCLUSIVE/ELIGIBLE_FOR_SHADOW.
+- [ ] Human approval untuk setiap prospective shadow protocol.
 
-## M4 — Prospektif dan adapter demo
+## M4 — Prospektif dan dashboard read-only
 
-- [ ] Mulai pengumpulan feed serta shadow simulation setelah mekanika M2 stabil.
+- [ ] Mulai feed dan shadow simulation setelah mekanika M2 stabil.
 - [ ] Pilih venue dan alokasi kas awal per trial sebelum replay/prospektif.
-- [ ] Verifikasi account type DEMO pada adapter broker demo sebelum order.
-- [ ] Uji intent/reserve/outbox dan UNKNOWN, rekonsiliasi orders+positions+history sebelum retry.
-- [ ] Uji restart pada send/ack/partial fill/cancel dan proteksi exit saat entry dijeda.
-- [ ] Dashboard read-only terpisah, localhost, menampilkan mode dan timestamp.
-- [ ] Pilih notifikasi lokal, kemudian Telegram bila akun/kanal sudah ditentukan.
-- [ ] Kalibrasi biaya aktual. Tambah CUSUM/SPRT hanya setelah model dan false-alarm budget ditetapkan.
-- [ ] Akumulasi data prospektif 6–12 bulan untuk sasaran horizon terkait.
+- [ ] Uji stale feed, restart, intent/outbox, UNKNOWN dan rekonsiliasi sebelum retry.
+- [ ] Dashboard terpisah, localhost-only, SQLite read-only; tanpa order/resume/credential controls.
+- [ ] Tampilkan pipeline hypothesis→candidate→tests→run→validation→verdict.
+- [ ] Tampilkan provenance, coverage, mode, freshness, net cost, drawdown, uncertainty dan skip reasons.
+- [ ] Pilih notifikasi dan broker demo bridge hanya saat diperlukan; verifikasi account type DEMO.
+- [ ] Akumulasi data prospektif 6–12 bulan sesuai kecukupan data.
+
+## M5 — Bounded parallel backtest workers
+
+- [ ] Serial replay deterministik dan ledger reconciliation lulus terlebih dahulu.
+- [ ] Buat worker contract: immutable manifest, run_id, attempt_id, idempotency key, resource budgets.
+- [ ] Partisi hanya eksperimen independen; satu trial portofolio lintas venue tetap satu shared capital pool.
+- [ ] Isolasi output, retry idempotent, timeout dan telemetry.
+- [ ] Aggregator verifikasi seluruh partisi dan data/config hashes.
+- [ ] Serial/parallel equivalence tests; incomplete worker tidak pernah menghasilkan PASS.
+
+## M6 — Research agent orchestration
+
+- [ ] Implementasikan role-limited Research Analyst, Spec Author, Strategy Builder, QA Reviewer dan Orchestrator.
+- [ ] Prompt/version logging, structured outputs, schema validation dan cost budget.
+- [ ] Candidate workspace dan patch-only workflow; human review untuk merge.
+- [ ] Agent sandbox dan least-privilege policy; no secrets/network/trading execution.
+- [ ] Agent tidak dapat mengubah RiskConfig, Ledger, kill switch, credentials, mode atau LIVE.
+
+## M7 — Prospective evidence & operational review
+
+- [ ] Kumpulkan prospective shadow evidence 6–12 bulan bila data tersedia.
+- [ ] Kalibrasi biaya venue dan audit independen strategi.
+- [ ] Review legal/regulatory/venue/account/product dan batas modal.
+- [ ] Status akhir dapat INCONCLUSIVE; jangan memaksakan approval.
+- [ ] Setiap jalur real-money memerlukan keputusan eksplisit baru dari Arthur.
 
 ## Tinjauan riil per venue
 
-- [ ] Hasil yang memadai, kapasitas modal dan kerugian yang sanggup diterima ditinjau Arthur.
 - [ ] Verifikasi entitas, kontrak/produk, akses API dan kebolehan mekanisme order.
-- [ ] Jalur EA forex yang relevan mengklarifikasi PADG 32–33, termasuk cakupan skrip pribadi.
+- [ ] Jalur EA forex yang relevan mengklarifikasi PADG 32–33 dan cakupan skrip pribadi.
 - [ ] Cocokkan fee, pajak, margin, withdrawal dan spesifikasi akun aktual.
-- [ ] Aktivasi riil memerlukan keputusan eksplisit untuk akun, alokasi dan profil risiko tertentu.
+- [ ] LIVE tetap disabled sampai keputusan owner dan review independen terpisah.
 
-## Ketergantungan yang benar-benar masih terbuka
+## Ketergantungan terbuka
 
-Data historis seluruh instrumen, hak penggunaan data, sumber saham intraday, venue/akun spesifik dan alokasi kas untuk trial pasar nyata belum dipilih. Fixture dan impor lokal memungkinkan M0–M1 berjalan sambil ketergantungan tersebut diselesaikan.
+Data historis, hak penggunaan, sumber saham intraday, venue/akun spesifik, biaya aktual, kapasitas mesin, sandbox technology, alert channel dan broker demo bridge belum ditetapkan. Fixture dan impor lokal memungkinkan M0–M1 berjalan sambil dependency eksternal diselesaikan.
