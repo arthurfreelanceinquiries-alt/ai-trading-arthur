@@ -1,4 +1,4 @@
-# AI Trading Arthur — Master Plan v3.0
+# AI Trading Arthur — Master Plan v4.0 (v3.0 baseline + QRE extension)
 
 Tanggal revisi 3 Desember 2026. Pemilik produk Arthur Reezan. Modal gabungan Rp1.000.000. Lingkungan lokal Linux dan Python 3.11+. Spesifikasi teknis berada pada [PRD v2.0](PRD_AI_TRADING_ARTHUR.md).
 
@@ -127,3 +127,44 @@ Jalur riil diperiksa per kelas aset dan venue. Pasal 32–33 PADG 26/2025 mengat
 Kripto memerlukan kecocokan entitas, kanal, produk, biaya dan akses API. Saham memerlukan pemeriksaan perusahaan efek, aturan order elektronik dan penyelesaian. Sebelum transaksi riil, Arthur menetapkan akun, alokasi modal, risiko dan mekanisme yang diperbolehkan.
 
 M0–M1 lokal dapat dimulai sesuai spesifikasi ini. Pilihan notifikasi, bridge dan akun demo tahap lanjut diselesaikan saat dibutuhkan. [Keadaan proyek](docs/agent/PROJECT_STATE.md) dan [pekerjaan berikutnya](docs/agent/OPEN_TASKS.md) mencatat status sebenarnya.
+
+---
+
+# Master Blueprint v4.0 — Integrated Quant Research Engine Extension
+
+**Date:** 15 December 2026  
+This section extends Master Plan v3.0 without changing its active capital, risk, market, mode, or accounting decisions. For the full architecture, agent boundaries, UI and M0–M7 execution roadmap see [MASTER_BLUEPRINT_PLAN.md](MASTER_BLUEPRINT_PLAN.md).
+
+## 10. Quant Research Engine integration
+
+The QRE pipeline is: Research Intake → Hypothesis Registry → StrategySpec → Candidate Builder → Test/Review Gate → Immutable Trial Registry → Canonical Simulator → Walk-Forward/Robustness → Verdict → Human-approved Shadow.
+
+QRE is a module inside AI Trading Arthur. It reuses the main simulator, RiskEngine, allocator, canonical fill/cost functions, instrument catalog, calendars, ledger and report definitions. No second portfolio/accounting engine is permitted.
+
+### 10.1 Research agents and MetaFilter are separate
+
+LLM agents assist with hypothesis/specification/code/test review and research reports. The predictive MetaFilter remains a separate Ridge-first model that predicts net R and emits ACCEPT/SKIP. Neither can change risk, size, fee, fill, kill switch, credential, ledger, execution mode or LIVE permission.
+
+### 10.2 Candidate safety
+
+Start with declarative StrategySpec and deterministic templates. Arbitrary generated Python is disabled until an isolated sandbox is implemented and security-tested. Candidate code returns typed SignalIntent only; it cannot place orders, access network/secrets/host filesystem, or mutate global state.
+
+### 10.3 Experiment integrity
+
+Every experiment is immutable and includes code, protocol, data, instrument specification, dependency and seed hashes. Register failed trials. A single shared Rp1m portfolio is preserved across venues. Parallel workers partition independent experiments only; no shared mutable portfolio state. Incomplete partitions or hash mismatch produce INCOMPLETE.
+
+### 10.4 Promotion
+
+Research PASS means only that defined research gates passed. ELIGIBLE_FOR_SHADOW is not deployment approval. Shadow requires owner approval and a locked protocol. LIVE remains disabled.
+
+## 11. Additional milestones
+
+The original M0–M4 remain in force. The integrated roadmap adds:
+- M3: StrategySpec, candidate registry, constrained templates and mandatory gates.
+- M4: prospective shadow and read-only research cockpit.
+- M5: bounded local backtest workers after serial equivalence.
+- M6: role-limited AI research-agent orchestration.
+- M7: 6–12 month prospective evidence and venue-specific operational review.
+
+See MASTER_BLUEPRINT_PLAN.md for detailed deliverables, dependencies and exit criteria. Milestone completion is based on evidence and tests, not dates or documentation.
+
