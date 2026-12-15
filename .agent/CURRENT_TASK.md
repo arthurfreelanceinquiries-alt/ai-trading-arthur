@@ -2,6 +2,8 @@
 
 - status: ready_for_implementation
 - active_milestone: M0–M1 canonical foundation
+- execution_plan: ANTIGRAVITY_EXECUTION_PLAN.md v1.0
+- first_task: ATX-000 repository reconnaissance; no blind scaffolding or runtime implementation before its acceptance gate
 - product_prd: PRD_AI_TRADING_ARTHUR.md (v3.0; v2.0 baseline + QRE FR-14–FR-23)
 - master_plan: PLAN_AI_TRADING_ARTHUR.md (v4.0)
 - master_blueprint: MASTER_BLUEPRINT_PLAN.md (v4.0; M0–M7)
@@ -18,8 +20,8 @@
 - durable_state: SQLite WAL; JSONL/reports are derived artifacts
 - dashboard: separate process, read-only, localhost-only; static canonical reports in M2, functional cockpit in M4
 - implementation_status: documentation/specification updated; runtime engine, data adapters, tests, QRE, workers and dashboard are not claimed implemented
-- next_action: perform repository reconnaissance and begin M0–M1 only; verify actual files/tests before creating package scaffolding
+- next_action: Antigravity executes ATX-000 in ANTIGRAVITY_EXECUTION_PLAN.md; produce repository-specific implementation map, then begin M0–M1 only after gate passes
 - hard_constraints: no AI mutation of risk/ledger/credentials/kill switch/mode; no arbitrary candidate code without hardened sandbox; no backtest farm before serial determinism and ledger reconciliation; dashboard has no mutation/order/credential path
-- reading_order: AGENTS.md, README.md, PROJECT_STATE.md, DECISIONS.md active decisions, OPEN_TASKS.md, relevant PRD sections, MASTER_BLUEPRINT_PLAN.md, DASHBOARD_BLUEPRINT.md
+- reading_order: AGENTS.md, README.md, PROJECT_STATE.md, DECISIONS.md active decisions, OPEN_TASKS.md, relevant PRD sections, MASTER_BLUEPRINT_PLAN.md, DASHBOARD_BLUEPRINT.md, ANTIGRAVITY_EXECUTION_PLAN.md
 - git_policy: owner has authorized documentation and repo updates directly on main; no force push/history rewrite/live activation
 - historical_context: Rencana_AI_Trading_Arthur.docx, research/01–04 and graphify-out are historical references; active decisions supersede old conflicting assumptions
