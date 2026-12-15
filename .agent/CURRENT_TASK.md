@@ -1,15 +1,24 @@
-# CURRENT_TASK
+# CURRENT_TASK — AI Trading Arthur
 
-- status ready_for_implementation
-- active_milestone M0–M1, sesuai Plan v3.0 dan PRD v2.0
-- scope Forex seluruh pasangan yang ditemukan, kripto dan saham BEI, modal gabungan Rp1 juta
-- completed Revisi dokumentasi setelah review commit awal 9a55b4d
-- implementation_status Belum ada engine, configs runtime, tes produk atau hasil strategi
-- next_action Bangun katalog tiga pasar dan ledger gabungan, lalu kalkulator risiko serta CLI import/trace dengan fixture per pasar
-- default_risk 0,25% per transaksi, daily cap 1%, maksimum dua entry/hari dan satu posisi global
-- drawdown_trials 3% dan 5% dengan risiko per transaksi identik
-- legacy_risk_profiles 1,40% dan 2,25%, skenario tambahan nonaktif
-- current_modes RESEARCH, HISTORICAL_REPLAY, PROSPECTIVE_SHADOW, setoran riil Rp0
-- authority Arthur mengizinkan perubahan repositori dan pembaruan langsung main. Keputusan notifikasi atau bridge M4 tidak menjadi prasyarat mekanika M0–M1.
-- reading_order README, PROJECT_STATE, DECISIONS bagian keputusan aktif, OPEN_TASKS, bagian PRD yang dibutuhkan
-- historical_context Word awal, research/01–04 dan graphify-out berasal dari spesifikasi forex lama. Graph belum diperbarui dan tidak menentukan parameter runtime.
+- status: ready_for_implementation
+- active_milestone: M0–M1 canonical foundation
+- product_prd: PRD_AI_TRADING_ARTHUR.md (v3.0; v2.0 baseline + QRE FR-14–FR-23)
+- master_plan: PLAN_AI_TRADING_ARTHUR.md (v4.0)
+- master_blueprint: MASTER_BLUEPRINT_PLAN.md (v4.0; M0–M7)
+- agent_rules: AGENTS.md
+- agent_skills: SKILLS.md
+- repository_scope: integrate Quant Research Engine inside AI Trading Arthur; do not create a second trading product
+- capital: Rp1,000,000 shared portfolio per trial across venues
+- default_risk: 0.25% per trade; daily cap 1%; max 2 entries/day; max 1 open position globally
+- drawdown_trials: 3% and 5% with identical per-trade risk
+- legacy_risk_profiles: 1.40% and 2.25%, disabled by default
+- markets: discovered forex instruments, crypto, and all IDX equities; report actual coverage and unsupported contracts
+- initial_modes: RESEARCH, HISTORICAL_REPLAY, PROSPECTIVE_SHADOW; broker demo only after adapter/account verification; LIVE disabled
+- durable_state: SQLite WAL; JSONL/reports are derived artifacts
+- dashboard: separate process, read-only, localhost-only
+- implementation_status: documentation/specification updated; runtime engine, data adapters, tests, QRE, workers and dashboard are not claimed implemented
+- next_action: perform repository reconnaissance and begin M0–M1 only; verify actual files/tests before creating package scaffolding
+- hard_constraints: no AI mutation of risk/ledger/credentials/kill switch/mode; no arbitrary candidate code without hardened sandbox; no backtest farm before serial determinism and ledger reconciliation
+- reading_order: AGENTS.md, README.md, PROJECT_STATE.md, DECISIONS.md active decisions, OPEN_TASKS.md, relevant PRD sections, MASTER_BLUEPRINT_PLAN.md
+- git_policy: owner has authorized documentation and repo updates directly on main; no force push/history rewrite/live activation
+- historical_context: Rencana_AI_Trading_Arthur.docx, research/01–04 and graphify-out are historical references; active decisions supersede old conflicting assumptions
