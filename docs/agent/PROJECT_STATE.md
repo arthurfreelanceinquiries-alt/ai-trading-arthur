@@ -1,6 +1,6 @@
 # PROJECT_STATE — AI Trading Arthur
 
-Tanggal pembaruan: 15 Desember 2026. Dokumen aktif: PRD v3.0 addendum, Master Plan v4.0, Master Blueprint v4.0, Dashboard Blueprint v1.0, AGENTS.md dan SKILLS.md. Keputusan produk D-012–D-025 tetap berlaku.
+Tanggal pembaruan: 15 Desember 2026. Dokumen aktif: PRD v3.0 addendum, Master Plan v4.0, Master Blueprint v4.0, Dashboard Blueprint v1.0, Antigravity Execution Plan v1.0, AGENTS.md dan SKILLS.md. Keputusan produk D-012–D-025 tetap berlaku.
 
 ## Keadaan aktual
 
@@ -38,15 +38,16 @@ Dokumen, arsitektur dan rencana bukan bukti engine sudah berjalan. Status IMPLEM
 
 ## Urutan kerja yang berlaku
 
-1. M0–M1: konfigurasi, katalog, ledger, risk/MVC, fill/cost/PnL dan CLI trace.
-2. M2: ingestion, data quality, kalender, causal replay, coverage dan report.
-3. M3: StrategySpec, candidate registry, test gates, QRE MVP, Ridge MetaFilter dan walk-forward.
-4. M4: prospective shadow dan dashboard read-only.
-5. M5: bounded local process workers setelah serial/parallel equivalence.
-6. M6: role-limited AI research-agent orchestration.
-7. M7: 6–12 bulan prospective evidence dan venue-specific operational review.
+1. ATX-000: Antigravity melakukan repository reconnaissance sesuai [Antigravity Execution Plan](../../ANTIGRAVITY_EXECUTION_PLAN.md); belum ada runtime code yang diklaim selesai.
+2. M0–M1: konfigurasi, katalog, ledger, risk/MVC, fill/cost/PnL dan CLI trace setelah reconnaissance gate.
+3. M2: ingestion, data quality, kalender, causal replay, coverage dan report.
+4. M3: StrategySpec, candidate registry, test gates, QRE MVP, Ridge MetaFilter dan walk-forward.
+5. M4: prospective shadow dan dashboard read-only.
+6. M5: bounded local process workers setelah serial/parallel equivalence.
+7. M6: role-limited AI research-agent orchestration.
+8. M7: 6–12 bulan prospective evidence dan venue-specific operational review.
 
-Detail task dan exit gates berada di [OPEN_TASKS](OPEN_TASKS.md), [Master Blueprint](../../MASTER_BLUEPRINT_PLAN.md), dan [Dashboard Blueprint](../../DASHBOARD_BLUEPRINT.md).
+Detail task dan exit gates berada di [OPEN_TASKS](OPEN_TASKS.md), [Antigravity Execution Plan](../../ANTIGRAVITY_EXECUTION_PLAN.md), [Master Blueprint](../../MASTER_BLUEPRINT_PLAN.md), dan [Dashboard Blueprint](../../DASHBOARD_BLUEPRINT.md).
 
 ## Status dokumentasi
 
@@ -55,6 +56,7 @@ Pada revisi 15 Desember 2026 dibuat/diperbarui:
 - Master Plan v4.0 extension.
 - Master Blueprint v4.0 lengkap M0–M7.
 - Dashboard Blueprint v1.0 (UX, page specs, provisional read-only API contract, security dan delivery dependencies).
+- Antigravity Execution Plan v1.0 (ATX-000 reconnaissance, task breakdown M0–M1, acceptance gates, test/Git/handover protocol dan stop conditions).
 - AGENTS.md dan SKILLS.md.
 - README dan handover status.
 
