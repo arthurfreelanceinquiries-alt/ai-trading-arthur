@@ -1,10 +1,10 @@
 # OPEN_TASKS — AI Trading Arthur
 
-Spesifikasi aktif [PRD v3.0](../../PRD_AI_TRADING_ARTHUR.md), [Master Plan v4.0](../../PLAN_AI_TRADING_ARTHUR.md), dan [Master Blueprint v4.0](../../MASTER_BLUEPRINT_PLAN.md). Ikuti [AGENTS.md](../../AGENTS.md) dan [SKILLS.md](../../SKILLS.md).
+Spesifikasi aktif [PRD v3.0](../../PRD_AI_TRADING_ARTHUR.md), [Master Plan v4.0](../../PLAN_AI_TRADING_ARTHUR.md), [Master Blueprint v4.0](../../MASTER_BLUEPRINT_PLAN.md), dan [Dashboard Blueprint v1.0](../../DASHBOARD_BLUEPRINT.md). Ikuti [AGENTS.md](../../AGENTS.md) dan [SKILLS.md](../../SKILLS.md).
 
 ## Urutan prioritas
 
-Jangan mulai agent swarm, arbitrary generated Python, atau worker farm sebelum fondasi serial deterministik, ledger dan replay terbukti. Task pertama tetap M0–M1.
+Jangan mulai agent swarm, arbitrary generated Python, dashboard runtime terhadap schema yang belum stabil, atau worker farm sebelum fondasi serial deterministik, ledger dan replay terbukti. Task pertama tetap M0–M1. Dashboard design sudah dispesifikasikan; implementasi fungsional mengikuti dependency M2–M4.
 
 ## M0 — Konfigurasi dan katalog tiga pasar
 
@@ -41,6 +41,7 @@ Jangan mulai agent swarm, arbitrary generated Python, atau worker farm sebelum f
 - [ ] Biaya bertanggal, rounding, konversi, settlement dan transfer latency.
 - [ ] Fixed-order stress dan rerun dengan sizing ulang, termasuk pelanggaran risiko/seluruh order skip.
 - [ ] Laporan HTML lokal untuk coverage, kas lintas venue, PnL, DD dan reason skip.
+- [ ] Dashboard static/report views harus membaca artefak laporan kanonis; bukan membuat hitungan PnL/risk alternatif.
 
 ## M3 — QRE MVP dan AI MetaFilter
 
@@ -56,6 +57,7 @@ Jangan mulai agent swarm, arbitrary generated Python, atau worker farm sebelum f
 - [ ] DSR/CPCV opsional sesuai protokol; WFE undefined harus dilaporkan.
 - [ ] Verdict DRAFT/BLOCKED/REJECTED_FOR_TEST_FAILURE/INCOMPLETE/REJECTED/INCONCLUSIVE/ELIGIBLE_FOR_SHADOW.
 - [ ] Human approval untuk setiap prospective shadow protocol.
+- [ ] Dashboard research pipeline, candidate detail, dan validation views menggunakan registries/artifacts nyata; tidak membuat status sintetis.
 
 ## M4 — Prospektif dan dashboard read-only
 
@@ -63,8 +65,10 @@ Jangan mulai agent swarm, arbitrary generated Python, atau worker farm sebelum f
 - [ ] Pilih venue dan alokasi kas awal per trial sebelum replay/prospektif.
 - [ ] Uji stale feed, restart, intent/outbox, UNKNOWN dan rekonsiliasi sebelum retry.
 - [ ] Dashboard terpisah, localhost-only, SQLite read-only; tanpa order/resume/credential controls.
-- [ ] Tampilkan pipeline hypothesis→candidate→tests→run→validation→verdict.
+- [ ] Ikuti [Dashboard Blueprint](../../DASHBOARD_BLUEPRINT.md): overview, research, runs, performance, validation, coverage, ledger, health dan audit.
+- [ ] API hanya menyediakan read resources; koneksi SQLite read-only diverifikasi dengan tes write-denied.
 - [ ] Tampilkan provenance, coverage, mode, freshness, net cost, drawdown, uncertainty dan skip reasons.
+- [ ] Uji loopback binding, path traversal, query bounds, redaksi secrets, DB busy/restart dan isolasi outage dashboard.
 - [ ] Pilih notifikasi dan broker demo bridge hanya saat diperlukan; verifikasi account type DEMO.
 - [ ] Akumulasi data prospektif 6–12 bulan sesuai kecukupan data.
 
