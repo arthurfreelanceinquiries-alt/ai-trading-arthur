@@ -1,4 +1,4 @@
-# Product Requirements Document — AI Trading Arthur v2.0
+# Product Requirements Document — AI Trading Arthur v3.0 (v2.0 baseline + QRE addendum)
 
 Tanggal 3 Desember 2026. Pemilik Arthur Reezan. Dokumen induk [Master Plan v3.0](PLAN_AI_TRADING_ARTHUR.md). Runtime target Linux, Python 3.11+. Modal gabungan Rp1.000.000.
 
@@ -383,3 +383,127 @@ Dokumentasi sumber primer serta batas cakupannya berada pada [SOURCES](docs/agen
 Hak penggunaan data, status venue/produk dan kebolehan order otomatis diperiksa pada adapter yang akan dipakai. PADG EA pada jalur forex tidak dijadikan angka modal umum untuk kripto atau saham. Penerapan pada skrip pribadi tetap ditandai perlu klarifikasi.
 
 Pekerjaan yang dapat dimulai ada pada [OPEN_TASKS](docs/agent/OPEN_TASKS.md). Dokumen lama, hasil graf dan Word adalah riwayat. Rujukan runtime adalah PRD ini, Plan v3.0 dan keputusan penggantinya.
+
+---
+
+# PRD v3.0 Addendum — Integrated Quant Research Engine
+
+**Addendum date:** 15 December 2026  
+**Compatibility:** This addendum extends PRD v2.0. Existing FR-01–FR-13 and active decisions D-012–D-025 remain authoritative unless this addendum explicitly clarifies them. It does not change risk, capital, market scope, or LIVE policy.
+
+## 14. Product objective and scope
+
+Quant Research Engine (QRE) is an integrated subsystem of AI Trading Arthur. It provides a governed pipeline from research hypothesis to candidate strategy, test evidence, deterministic backtest, statistical validation, verdict, and human-approved prospective shadow evaluation.
+
+QRE is not a second portfolio engine and not an autonomous trading terminal. It must reuse the canonical simulator, allocator, RiskEngine, fill/cost model, ledger, calendar, instrument catalog, and reporting contracts.
+
+### In scope
+- Hypothesis registry and structured research intake.
+- Versioned StrategySpec and schema validator.
+- Constrained strategy templates/DSL.
+- Candidate workspace and code review evidence.
+- Mandatory test and causal validation gates.
+- Immutable experiment/run registry.
+- Serial deterministic backtesting.
+- Walk-forward, cost stress, robustness and uncertainty reporting.
+- Candidate verdict and promotion review workflow.
+- Bounded local parallel workers after serial equivalence is proven.
+- Role-limited AI research agents after core contracts exist.
+- Read-only dashboard views for research pipeline and evidence.
+
+### Out of scope
+- LLM-generated live trade decisions.
+- Arbitrary generated code execution without sandbox.
+- Agent authority to change risk, fees, fill, ledger, credentials, mode or LIVE.
+- Automatic deployment to broker demo or LIVE.
+- Profit guarantee or performance claims from synthetic fixtures.
+- Independent simulator or independent per-symbol portfolio accounting.
+
+## 15. Actors and permissions
+
+| Actor | Can | Cannot |
+| --- | --- | --- |
+| Owner/operator | Create hypothesis, inspect results, approve a shadow protocol | Bypass required evidence silently |
+| Research Analyst agent | Draft hypothesis and summarize cited research | Approve candidate or alter protocol |
+| Spec Author agent | Draft StrategySpec and test cases | Modify risk/fee/fill/ledger |
+| Strategy Builder agent | Produce constrained candidate patch | Access network, secrets, broker, host filesystem or main ledger |
+| QA/Reviewer agent | Run and report checks | Waive mandatory failed gate |
+| Orchestrator | Schedule immutable experiments | Mutate run inputs after start |
+| MetaFilter model | Predict net R and ACCEPT/SKIP | Change size, risk, execution mode |
+| RiskEngine | Compute size, limits, MVC and skip reasons | Be overridden by agents |
+| Human approval | Promote candidate to defined shadow protocol | Enable LIVE merely by approving research |
+
+## 16. QRE functional requirements
+
+### FR-14 — Hypothesis Registry
+Every hypothesis has immutable hypothesis_id/version, author, timestamp, rationale, falsifiable statement, market universe, timeframe, required data, benchmark, null hypothesis, parameter ranges, expected mechanism, failure modes and source references. Register before evaluation results are inspected.
+
+### FR-15 — StrategySpec
+A StrategySpec is typed, versioned and schema-validated. It defines strategy identity, hypothesis link, supported products/instruments, timeframe/calendar, data requirements, features, indicator formulas/warmup, entry/exit/stop/target/time-exit, parameter bounds/defaults/units, signal availability, TTL, test vectors and known limitations. It emits SignalIntent only. It cannot redefine canonical execution, fee, fill, risk, sizing, settlement, or accounting.
+
+### FR-16 — Candidate Builder
+MVP uses declarative specifications or deterministic templates. Generated Python is a later optional path and requires a tested sandbox. Candidate modules consume immutable input and return typed signal intents. They have no broker, network, secret, DB, risk-config, ledger-write, or host-filesystem access.
+
+### FR-17 — Mandatory Test & Review Gate
+Before any backtest, run spec validation, compile/static checks, unit tests, interface contract tests, deterministic fixtures, candle-closed/available_at checks, multi-timeframe alignment, prefix-invariance/lookahead tests, deterministic replay, resource limits, and sandbox checks where applicable. Any mandatory failure blocks backtest and sets REJECTED_FOR_TEST_FAILURE.
+
+### FR-18 — Immutable Experiment Registry
+Each run records run_id, hypothesis_id, candidate/spec hash, code commit, protocol/config hash, data snapshot ID/hash, instrument-spec snapshot hash, dependency lock hash, random seed, train/validation/test windows, worker plan, start/end timestamps, status, attempt IDs and artifact manifest. Inputs freeze at run start. Failed/aborted/incomplete trials remain recorded.
+
+### FR-19 — Canonical Backtest
+All trials call the same simulator and accounting path as baseline replay. A portfolio trial uses one shared Rp1m capital pool across venues. Independent worker jobs may partition independent experiments, not split one shared-capital portfolio into independent symbol accounts. Serial deterministic execution is the reference.
+
+### FR-20 — Statistical Validation
+Use chronological splits, train-only fitting, purge/embargo where labels overlap, walk-forward, fixed-order and re-sized cost stress, latency/gap/fill stress, concentration analysis, bootstrap/uncertainty, and trial-family/multiple-testing records. DSR/CPCV/WFE are reported only under an explicit protocol and when mathematically defined. Holdout remains single-reveal.
+
+### FR-21 — Verdict & Promotion
+Verdicts: DRAFT, BLOCKED, REJECTED_FOR_TEST_FAILURE, INCOMPLETE, REJECTED, INCONCLUSIVE, ELIGIBLE_FOR_SHADOW, SHADOW_APPROVED, LIVE_REVIEW_REQUIRED. Every verdict includes evidence references, limitations, reviewer, protocol and timestamp. No automated verdict enables broker demo or LIVE. ELIGIBLE_FOR_SHADOW requires human approval and a version-locked shadow protocol before prospective run.
+
+### FR-22 — Bounded Backtest Workers
+Parallel workers are introduced only after serial repeatability, ledger reconciliation, crash recovery, and serial/parallel equivalence tests pass. Workers have explicit CPU/RAM/disk/time/concurrency budgets, immutable inputs, idempotent attempts, isolated outputs and verified aggregation. Missing partitions, hash mismatch, timeout or partial output yields INCOMPLETE.
+
+### FR-23 — Research Dashboard
+Dashboard exposes hypothesis, candidate, test gate, run/worker, validation, coverage, ledger and verdict evidence. It is a separate read-only process bound to localhost and opens SQLite in read-only mode. It has no order, resume, credentials, risk mutation, destructive or LIVE controls.
+
+## 17. Candidate verdict semantics
+
+- DRAFT: hypothesis/spec incomplete.
+- BLOCKED: unsupported market/data/contract or unresolved prerequisite.
+- REJECTED_FOR_TEST_FAILURE: mandatory code, schema, causal or sandbox gate failed.
+- INCOMPLETE: missing data/worker/partition/artifact or unreconciled run.
+- REJECTED: completed evidence fails frozen research criteria.
+- INCONCLUSIVE: sample, uncertainty or robustness evidence insufficient.
+- ELIGIBLE_FOR_SHADOW: research gates passed; may be proposed for shadow approval.
+- SHADOW_APPROVED: owner approved a defined prospective shadow protocol.
+- LIVE_REVIEW_REQUIRED: informational state only; requires separate venue, legal, operational and owner review.
+
+## 18. Non-functional requirements
+
+- Deterministic: same immutable inputs produce same outputs within declared numeric tolerance.
+- Auditable: every decision and artifact is linked to immutable hashes and timestamps.
+- Causal: no future information at signal time.
+- Safe: candidate code is untrusted and least-privilege.
+- Recoverable: interrupted jobs are marked and resumed idempotently.
+- Bounded: workers enforce resource/time quotas.
+- Explainable: metrics include definitions, costs, sample size and limitations.
+- Local-first: no external service is required for core replay after data snapshot acquisition.
+- Read-only UX: dashboard cannot mutate trading state.
+
+## 19. Acceptance criteria
+
+QRE is accepted when:
+1. Hypothesis and StrategySpec can be created, versioned, validated and retrieved.
+2. Candidate cannot override canonical risk, fill, fees, ledger or execution.
+3. Mandatory tests block failed candidates before backtest.
+4. A serial run is deterministic and reproducible from its manifest.
+5. All trials including failures are registered.
+6. Shared-capital ledger reconciles across venues.
+7. Walk-forward and stress outputs include provenance and uncertainty.
+8. Holdout single-reveal controls are preserved.
+9. Verdicts cannot automatically promote to live.
+10. Dashboard is read-only and displays evidence/freshness/status.
+11. Parallel workers, when enabled, match serial results within defined tolerance and incomplete work never yields PASS.
+
+## 20. Dependencies and release gates
+
+QRE depends on M0–M2 canonical catalog, ledger, risk, data, calendar, fill and replay foundations. AI strategy authoring and MetaFilter research begin only after baseline replay is reproducible. Arbitrary candidate Python requires a hardened sandbox; until then, only declarative templates are allowed. Parallel workers require a proven serial baseline. Agent orchestration is a later milestone, not a prerequisite for deterministic research.
