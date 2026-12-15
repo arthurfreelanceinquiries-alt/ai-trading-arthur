@@ -2,7 +2,7 @@
 
 Riset dan simulasi AI untuk seluruh pasangan forex, kripto, dan saham Indonesia dengan **modal gabungan Rp1.000.000**. Sasaran evaluasi adalah pertumbuhan bersih selama 6–12 bulan dengan penurunan yang dapat dinilai Arthur.
 
-**Status per 15 Desember 2026** — Spesifikasi produk diperluas dengan Integrated Quant Research Engine. Repository masih berada pada tahap dokumentasi/perencanaan; implementasi engine, adapter, dataset tervalidasi, tes produk, dan hasil empiris harus diverifikasi sebelum dinyatakan tersedia. Belum ada bukti keuntungan strategi proyek ini.
+**Status per 15 Desember 2026** — Spesifikasi produk diperluas dengan Integrated Quant Research Engine dan Dashboard Blueprint. Repository masih berada pada tahap dokumentasi/perencanaan; implementasi engine, adapter, dataset tervalidasi, tes produk, dan hasil empiris harus diverifikasi sebelum dinyatakan tersedia. Belum ada bukti keuntungan strategi proyek ini.
 
 ## Dokumen utama
 
@@ -10,6 +10,7 @@ Riset dan simulasi AI untuk seluruh pasangan forex, kripto, dan saham Indonesia 
 | --- | --- |
 | [PRD v3.0](PRD_AI_TRADING_ARTHUR.md) | Kebutuhan produk, kontrak data, risiko, ledger, AI, QRE, acceptance criteria |
 | [Master Blueprint v4.0](MASTER_BLUEPRINT_PLAN.md) | Arsitektur end-to-end, dashboard, security boundaries, M0–M7 roadmap |
+| [Dashboard Blueprint v1.0](DASHBOARD_BLUEPRINT.md) | UX, page specifications, read-only API contract, security, delivery plan |
 | [Master Plan v4.0](PLAN_AI_TRADING_ARTHUR.md) | Baseline tujuan dan keputusan terdahulu + extension QRE |
 | [AGENTS.md](AGENTS.md) | Instruksi wajib untuk coding/research agents |
 | [SKILLS.md](SKILLS.md) | Prosedur skill untuk research, implementation, QA, backtest, validation, release |
@@ -40,7 +41,7 @@ Riset dan simulasi AI untuk seluruh pasangan forex, kripto, dan saham Indonesia 
 
 ## Urutan implementasi
 
-M0–M2 membangun fondasi katalog, akuntansi, risiko, data dan replay deterministik. M3 menambahkan QRE MVP dan MetaFilter. M4 shadow serta dashboard read-only. M5 bounded parallel backtest workers. M6 agent orchestration. M7 pengumpulan bukti prospektif dan tinjauan operasional. Lihat [Master Blueprint](MASTER_BLUEPRINT_PLAN.md) untuk exit gates.
+M0–M2 membangun fondasi katalog, akuntansi, risiko, data dan replay deterministik. M3 menambahkan QRE MVP dan MetaFilter. M4 shadow serta dashboard read-only. M5 bounded parallel backtest workers. M6 agent orchestration. M7 pengumpulan bukti prospektif dan tinjauan operasional. Lihat [Master Blueprint](MASTER_BLUEPRINT_PLAN.md) dan [Dashboard Blueprint](DASHBOARD_BLUEPRINT.md) untuk exit gates dan detail UI.
 
 Arthur telah mengizinkan penyempurnaan repository dan pembaruan langsung ke main. Izin perubahan repository bukan izin mengaktifkan live trading.
 
